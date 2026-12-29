@@ -36,11 +36,11 @@ Este proyecto es una aplicación web segura construida con Spring Boot y MongoDB
    ![Usuario incorrecto](image-3.png)
 
 6. **Configura la conexión a MongoDB**
-   Edita `src/main/resources/application.properties` con tu URI y base de datos:
-   ```properties
-   spring.data.mongodb.uri=mongodb+srv://<usuario>:<contraseña>@<host>/<db>
-   spring.data.mongodb.database=<db>
+   La URI va en la variable de entorno `MONGODB_URI`, nunca en el código:
+   ```bash
+   export MONGODB_URI="mongodb+srv://<usuario>:<contraseña>@<host>/<db>"
    ```
+   La base de datos se cambia en `src/main/resources/application.properties`.
 
 7. **Agrega usuarios manualmente a la colección `usuarios` en MongoDB:**
    - El campo `password` debe tener el prefijo `{bcrypt}` si está hasheado, o `{noop}` si es texto plano (solo para pruebas).
